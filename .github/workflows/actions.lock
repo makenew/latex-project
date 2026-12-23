@@ -12,9 +12,15 @@ workflows:
         - 'actions/checkout@v7'
         - 'crazy-max/ghaction-import-gpg@v7'
         - 'stefanzweifel/git-auto-commit-action@v7'
-    '.github/workflows/publish.yml':
+    '.github/workflows/release.yml':
         - 'actions/download-artifact@v8'
-        - 'softprops/action-gh-release@v2'
+    '.github/workflows/semantic-release.yml':
+        - 'actions/checkout@v7'
+        - 'cycjimmy/semantic-release-action@v8'
+    '.github/workflows/version.yml':
+        - 'actions/checkout@v7'
+        - 'crazy-max/ghaction-import-gpg@v7'
+        - 'jdx/mise-action@v5'
 dependencies:
     'actions/checkout@v7':
         ref: 'v7'
@@ -36,11 +42,16 @@ dependencies:
         commit: 'sha1-a5df6135843fedd691afbe38f541d68ee155b7fb'
         owner_id: 1951866
         repo_id: 260488959
-    'softprops/action-gh-release@v2':
-        ref: 'v2'
-        commit: 'sha1-3bb12739c298aeb8a4eeaf626c5b8d85266b0e65'
-        owner_id: 2242
-        repo_id: 204253808
+    'cycjimmy/semantic-release-action@v8':
+        ref: 'v8'
+        commit: 'sha1-ad51787758d9654d5a75150a89a6fa9b3ccef95e'
+        owner_id: 19383787
+        repo_id: 215775505
+    'jdx/mise-action@v5':
+        ref: 'v5'
+        commit: 'sha1-409a78585f16b1cb5a75497118d8054c35839b01'
+        owner_id: 216188
+        repo_id: 738284564
     'stefanzweifel/git-auto-commit-action@v7':
         ref: 'v7'
         commit: 'sha1-ba8f12b1ba51822476f48735ae8e6308bd9f8be6'

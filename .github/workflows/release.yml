@@ -1,0 +1,46 @@
+---
+name: Release
+run-name: Release ${{ github.ref_name }}
+on:
+  push:
+    tags:
+      - '**'
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Build
+    if: github.event.created
+    uses: ./.github/workflows/_build.yml
+  release:
+    name: GitHub release
+    needs: build
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download PDF
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.build.outputs.artifact_name }}
+          path: build
+      - name: Publish PDF
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          LC_ALL: C
+        run: |
+          if gh release view -- "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload -- "$GITHUB_REF_NAME" build/*.pdf
+            exit 0
+          fi
+          number='(0|[1-9][0-9]*)'
+          identifier="($number|[0-9]*[a-zA-Z-][0-9a-zA-Z-]*)"
+          metadata='(\+[0-9a-zA-Z-]+(\.[0-9a-zA-Z-]+)*)?'
+          prerelease="^v$number\.$number\.$number-$identifier(\.$identifier)*$metadata$"
+          flags=()
+          if [[ $GITHUB_REF_NAME =~ $prerelease ]]; then
+            flags+=(--prerelease)
+          fi
+          gh release create --verify-tag --generate-notes "${flags[@]}" -- "$GITHUB_REF_NAME" build/*.pdf

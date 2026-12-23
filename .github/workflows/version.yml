@@ -1,0 +1,64 @@
+---
+name: Version
+run-name: Cut ${{ inputs.version }}
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Tag to create, or major, minor, or patch
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  tag:
+    name: Tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GH_TOKEN }}
+      - name: Setup mise
+        uses: jdx/mise-action@v5
+      - name: Import GPG key
+        uses: crazy-max/ghaction-import-gpg@v7
+        with:
+          git_user_signingkey: true
+          git_tag_gpgsign: true
+          git_committer_name: ${{ secrets.GIT_USER_NAME }}
+          git_committer_email: ${{ secrets.GIT_USER_EMAIL }}
+          gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
+          passphrase: ${{ secrets.GPG_PASSPHRASE }}
+      - name: Cut ${{ inputs.version }} version
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          case "$VERSION" in
+            major|minor|patch)
+              number='(0|[1-9][0-9]*)'
+              stable="^v$number\.$number\.$number(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$"
+              latest=$(git tag --merged HEAD --list 'v*' | grep -E "$stable" | sort -V | tail -1) || {
+                echo 'Create the first stable tag explicitly, for example v0.1.0.' >&2
+                exit 1
+              }
+              tag="v$(mise exec semver@3.4.0 -- semver bump "$VERSION" "$latest")"
+              ;;
+            *) tag=$VERSION ;;
+          esac
+          git tag --sign --message "$tag" -- "$tag"
+          refs=("refs/tags/$tag")
+          if [[ -f .releaserc.json && $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+-(alpha|beta)\. ]]; then
+            note="refs/notes/semantic-release-$tag"
+            git notes --ref "$note" add --message "{\"channels\":[\"${BASH_REMATCH[1]}\"]}" HEAD
+            refs+=("$note")
+          fi
+          git push --atomic origin "${refs[@]}"
