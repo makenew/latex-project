@@ -9,7 +9,9 @@ Skeleton for a LaTeX project.
 <!-- makenew:start -->
 
 Start a LaTeX project that builds a PDF locally and on GitHub Actions.
-The skeleton includes a minimal article, a dev container with LaTeX Workshop, and a release workflow that attaches the PDF to each new tag.
+The skeleton includes a minimal article,
+a dev container with LaTeX Workshop,
+and a release workflow that attaches the PDF to each new tag.
 
 ### Bootstrapping a new project
 
@@ -23,7 +25,7 @@ The skeleton includes a minimal article, a dev container with LaTeX Workshop, an
    ```
 
 1. Run `./makenew.sh` from the clean clone.
-   You need Bash, Git, sed, and [mise](https://mise.jdx.dev/getting-started.html) to run the script.
+   You need Bash, Git, sed, and [mise] to run the script.
    The script asks for the document name and whether to enable automatic formatting and versioning.
    Both are off by default.
    It renames the document and removes the template instructions, the script, the `origin` remote, and local tags.
@@ -38,6 +40,8 @@ The skeleton includes a minimal article, a dev container with LaTeX Workshop, an
    $ git remote add origin git@github.com:<owner>/<repo>.git
    $ git push -u origin main
    ```
+
+[mise]: https://mise.jdx.dev/getting-started.html
 
 ### Updating from this skeleton
 
@@ -76,6 +80,14 @@ Open the project in [GitHub Codespaces] or install [just] and a TeX distribution
 The build uses [Latexmk] and [LuaLaTeX].
 Linting and formatting also require [ChkTeX] and [latexindent] with its Perl dependencies.
 
+[ChkTeX]: https://www.nongnu.org/chktex/
+[GitHub Codespaces]: https://github.com/features/codespaces
+[just]: https://just.systems/
+[latexindent]: https://latexindentpl.readthedocs.io/
+[Latexmk]: https://ctan.org/pkg/latexmk
+[LuaLaTeX]: https://www.luatex.org/
+[TeX Live]: https://tug.org/texlive/
+
 ### Tasks
 
 | Command       | What it does                                           |
@@ -97,11 +109,17 @@ $ git tag --sign v0.1.0 -m v0.1.0
 $ git push origin v0.1.0
 ```
 
+[GitHub Releases]: https://github.com/makenew/latex-project/releases
+
 ### Versioning
 
 #### Automatic
 
-After the first release, [semantic-release](https://semantic-release.gitbook.io/semantic-release/) uses the [commit messages](https://semantic-release.gitbook.io/semantic-release/#commit-message-format) to decide when to trigger the Version workflow and which version to release.
+After the first release,
+[semantic-release] uses the [commit messages] to decide when to trigger the Version workflow and which version to release.
+
+[commit messages]: https://semantic-release.gitbook.io/semantic-release/#commit-message-format
+[semantic-release]: https://semantic-release.gitbook.io/semantic-release/
 
 #### Manual
 
@@ -113,10 +131,14 @@ $ gh workflow run version.yml --raw-field version=patch
 
 Set `version` to an explicit tag or use `major`, `minor`, or `patch` to increment the highest stable `v`-prefixed SemVer tag on the selected branch.
 
+[Version workflow]: https://github.com/makenew/latex-project/actions/workflows/version.yml
+
 ## GitHub Actions
 
 The Check workflow lints the LaTeX sources and uploads the PDF as a build artifact on pull requests and pushes to `main`.
 The [Actions lockfile] pins workflow dependencies.
+
+[Actions lockfile]: https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies
 
 ### Optional workflows
 
@@ -133,18 +155,8 @@ Signing commits or tags in GitHub Actions requires these repository secrets:
 Please submit bug reports and feature requests on [GitHub Issues].
 Run `just lint build` before opening a pull request.
 
+[GitHub Issues]: https://github.com/makenew/latex-project/issues
+
 ## License
 
 This project is licensed under the [MIT license](LICENSE.txt).
-
-[actions lockfile]: https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies
-[chktex]: https://www.nongnu.org/chktex/
-[github codespaces]: https://github.com/features/codespaces
-[github issues]: https://github.com/makenew/latex-project/issues
-[github releases]: https://github.com/makenew/latex-project/releases
-[just]: https://just.systems/
-[latexindent]: https://latexindentpl.readthedocs.io/
-[latexmk]: https://ctan.org/pkg/latexmk
-[lualatex]: https://www.luatex.org/
-[tex live]: https://tug.org/texlive/
-[version workflow]: https://github.com/makenew/latex-project/actions/workflows/version.yml
