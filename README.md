@@ -2,212 +2,149 @@
 
 [![GitHub Actions](https://github.com/makenew/latex-project/actions/workflows/check.yml/badge.svg)](https://github.com/makenew/latex-project/actions/workflows/check.yml)
 
-Package skeleton for a LaTeX project.
+Skeleton for a LaTeX project.
 
 ## Description
 
-Bootstrap a new LaTeX project in in five minutes or less.
+<!-- makenew:start -->
 
-### Features
-
-- Build a [LaTeX] project with [Latexmk] and [XeLaTeX].
-- Run development tasks from a simple [Makefile].
-- Load external dependencies with [Bower].
-- Build and release PDF artifacts with [GitHub Actions].
-- Develop in the cloud with [GitHub Codespaces]
-  using [LaTeX Workshop] in [Visual Studio Code].
-- [Keep a CHANGELOG].
-- Consistent coding with [EditorConfig].
-
-[Bower]: https://bower.io/
-[EditorConfig]: https://editorconfig.org/
-[GitHub Actions]: https://github.com/features/actions
-[GitHub Codespaces]: https://github.com/features/codespaces
-[Keep a CHANGELOG]: https://keepachangelog.com/
-[LaTeX]: https://www.latex-project.org/
-[Latexmk]: https://www.ctan.org/pkg/latexmk/
-[LaTeX Workshop]: https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop
-[Makefile]: https://www.gnu.org/software/make/
-[Visual Studio Code]: https://code.visualstudio.com/
-[XeLaTeX]: https://ctan.org/pkg/xetex
+Start a LaTeX project that builds a PDF locally and on GitHub Actions.
+The skeleton includes a minimal article, a dev container with LaTeX Workshop, and a release workflow that attaches the PDF to each new tag.
 
 ### Bootstrapping a new project
 
-1. Create an empty (**non-initialized**) repository on GitHub.
-2. Clone the main branch of this repository with
+1. Create an empty GitHub repository.
+
+1. Clone this skeleton with
+
+   ```text
+   $ git clone --single-branch https://github.com/makenew/latex-project.git new-project
+   $ cd new-project
    ```
-   $ git clone --single-branch git@github.com:makenew/latex-project.git <new-latex-project>
-   $ cd <new-latex-project>
-   ```
-   Optionally, reset to the latest version with
-   ```
-   $ git reset --hard <version-tag>
-   ```
-3. Run
-   ```
-   $ ./makenew.sh
-   ```
-   This will replace the boilerplate, delete itself,
-   remove the git remote, remove upstream tags,
-   and stage changes for commit.
-4. Create the required GitHub repository secrets.
-5. Review, commit, and push the changes to GitHub with
-   ```
+
+1. Run `./makenew.sh` from the clean clone.
+   You need Bash, Git, sed, and [mise](https://mise.jdx.dev/getting-started.html) to run the script.
+   The script asks for the document name and whether to enable automatic formatting and versioning.
+   Both are off by default.
+   It renames the document and removes the template instructions, the script, the `origin` remote, and local tags.
+   It stages the changes for review.
+
+1. Review the changes and build the document before pushing to the new repository.
+
+   ```text
    $ git diff --cached
+   $ just lint build
    $ git commit -m "Replace makenew boilerplate"
-   $ git remote add origin git@github.com:<user>/<new-latex-project>.git
+   $ git remote add origin git@github.com:<owner>/<repo>.git
    $ git push -u origin main
-   ```
-6. Ensure the GitHub action passes,
-   then publish the initial version of the package with
-   ```
-   $ npm install
-   $ npm ver patch
    ```
 
 ### Updating from this skeleton
 
-If you want to pull in future updates from this skeleton,
-you can fetch and merge in changes from this repository.
+Add the skeleton as a remote once:
 
-Add this as a new remote with
-
-```
-$ git remote add upstream git@github.com:makenew/latex-project.git
+```text
+$ git remote add upstream https://github.com/makenew/latex-project.git
 ```
 
-You can then fetch and merge changes with
+Fetch and merge updates without importing the skeleton's tags:
 
-```
+```text
 $ git fetch --no-tags upstream
 $ git merge upstream/main
 ```
 
-#### Changelog for this skeleton
-
-Note that `CHANGELOG.md` is just a template for this skeleton.
-The actual changes for this project are documented in the commit history
-and summarized under [Releases].
-
-[Releases]: https://github.com/makenew/latex-project/releases
+<!-- makenew:end -->
 
 ## Development
 
 ### Quickstart
 
-```
+```text
 $ git clone https://github.com/makenew/latex-project.git
 $ cd latex-project
-$ npm install
-$ make
+$ just
 ```
 
-## Requirements
+Edit `tex/makenew-latex-project.tex` and run `just` to build `build/makenew-latex-project.pdf`.
+Keep included files and assets in `tex/`.
+Latexmk runs from that directory, so paths in the document are relative to it.
 
-- A modern [LaTeX] distribution, e.g., [TeX Live],
-  packaged with [XeLaTeX], [Latexmk], and optionally [ChkTeX].
-- [GNU Make].
-- [Node.js] with [npm].
-  Only required when using Bower for external dependencies.
+### Requirements
 
-[ChkTeX]: https://www.nongnu.org/chktex/
-[GNU Make]: https://www.gnu.org/software/make/
-[LaTeX]: https://www.latex-project.org/
-[Latexmk]: https://www.ctan.org/pkg/latexmk/
-[Node.js]: https://nodejs.org/
-[npm]: https://npmjs.org/
-[TeX Live]: https://www.tug.org/texlive/
-[XeLaTeX]: https://ctan.org/pkg/xetex
+Open the project in [GitHub Codespaces] or install [just] and a TeX distribution such as [TeX Live].
+The build uses [Latexmk] and [LuaLaTeX].
+Linting and formatting also require [ChkTeX] and [latexindent] with its Perl dependencies.
 
-## Development
+### Tasks
 
-Install any Node and Bower dependencies with
+| Command       | What it does                                           |
+| ------------- | ------------------------------------------------------ |
+| `just build`  | Build the PDF (default).                               |
+| `just watch`  | Rebuild the PDF whenever a source file changes.        |
+| `just lint`   | Run ChkTeX and check LaTeX formatting.                 |
+| `just format` | Format the `.tex` files under `tex/` with latexindent. |
+| `just clean`  | Remove `build/`, including the PDF and backups.        |
 
-```
-$ npm install
-```
+## Publishing
 
-Build to `build/` with
+Push a new tag to publish the PDF on [GitHub Releases] with generated release notes.
+Use a tag such as `v1.2.3-rc.1` for a prerelease.
+The release workflow uses the built-in GitHub token.
 
-```
-$ make
-```
-
-Clean out temporary and build files with
-
-```
-$ make clean
+```text
+$ git tag --sign v0.1.0 -m v0.1.0
+$ git push origin v0.1.0
 ```
 
-Lint code with
+### Versioning
 
+#### Automatic
+
+After the first release, [semantic-release](https://semantic-release.gitbook.io/semantic-release/) uses the [commit messages](https://semantic-release.gitbook.io/semantic-release/#commit-message-format) to decide when to trigger the Version workflow and which version to release.
+
+#### Manual
+
+Run the [Version workflow] on GitHub or use the GitHub CLI to create a signed tag:
+
+```text
+$ gh workflow run version.yml --raw-field version=patch
 ```
-$ make check
-```
 
-### Publishing
-
-Simply create a new tag to trigger a GitHub action
-which will create a GitHub Release with the generated PDFs.
-
-- Directly from [GitHub Releases].
-- Using Git with
-  ```
-  $ git tag --sign v1.2.3 -m v1.2.3
-  $ git push --tags
-  ```
-- Using Bower with
-  ```
-  $ npm run ver 1.2.3
-  ```
-
-[GitHub Releases]: https://github.com/makenew/latex-project/releases/new
+Set `version` to an explicit tag or use `major`, `minor`, or `patch` to increment the highest stable `v`-prefixed SemVer tag on the selected branch.
 
 ## GitHub Actions
 
-_GitHub Actions should already be configured: this section is for reference only._
+The Check workflow lints the LaTeX sources and uploads the PDF as a build artifact on pull requests and pushes to `main`.
+The [Actions lockfile] pins workflow dependencies.
 
-The following repository secrets must be set on [GitHub Actions]:
+### Optional workflows
 
-- `GH_TOKEN`: A personal access token for the user.
+The Format workflow signs and pushes formatting changes on pull requests from this repository targeting `main`.
+The Version workflow signs and pushes tags.
+Signing commits or tags in GitHub Actions requires these repository secrets:
 
-## Source Code
-
-The [makenew-latex-project source] is hosted on GitHub.
-Clone the project with
-
-```
-$ git clone https://github.com/makenew/latex-project.git
-```
-
-[makenew-latex-project source]: https://github.com/makenew/latex-project
+- `GH_TOKEN`: A personal access token with write access to repository contents.
+- `GIT_USER_NAME` and `GIT_USER_EMAIL`: The committer's name and email address.
+- `GPG_PRIVATE_KEY` and `GPG_PASSPHRASE`: The signing key and its passphrase.
 
 ## Contributing
 
-Please submit and comment on bug reports and feature requests.
-
-To submit a patch:
-
-1. Fork it (https://github.com/makenew/latex-project/fork).
-2. Create your feature branch (`git checkout -b my-new-feature`).
-3. Make changes.
-4. Commit your changes (`git commit -am 'Add some feature'`).
-5. Push to the branch (`git push origin my-new-feature`).
-6. Create a new Pull Request.
+Please submit bug reports and feature requests on [GitHub Issues].
+Run `just lint build` before opening a pull request.
 
 ## License
 
-This LaTeX project is licensed under the MIT license.
+This project is licensed under the [MIT license](LICENSE.txt).
 
-## Warranty
-
-This software is provided by the copyright holders and contributors "as is" and
-any express or implied warranties, including, but not limited to, the implied
-warranties of merchantability and fitness for a particular purpose are
-disclaimed. In no event shall the copyright holder or contributors be liable for
-any direct, indirect, incidental, special, exemplary, or consequential damages
-(including, but not limited to, procurement of substitute goods or services;
-loss of use, data, or profits; or business interruption) however caused and on
-any theory of liability, whether in contract, strict liability, or tort
-(including negligence or otherwise) arising in any way out of the use of this
-software, even if advised of the possibility of such damage.
+[actions lockfile]: https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies
+[chktex]: https://www.nongnu.org/chktex/
+[github codespaces]: https://github.com/features/codespaces
+[github issues]: https://github.com/makenew/latex-project/issues
+[github releases]: https://github.com/makenew/latex-project/releases
+[just]: https://just.systems/
+[latexindent]: https://latexindentpl.readthedocs.io/
+[latexmk]: https://ctan.org/pkg/latexmk
+[lualatex]: https://www.luatex.org/
+[tex live]: https://tug.org/texlive/
+[version workflow]: https://github.com/makenew/latex-project/actions/workflows/version.yml
