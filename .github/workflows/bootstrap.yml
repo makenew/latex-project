@@ -1,0 +1,43 @@
+---
+name: Bootstrap
+on:
+  push:
+    branches:
+      - main
+  pull_request: {}
+permissions:
+  contents: read
+jobs:
+  bootstrap:
+    name: Build a new project
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Setup
+        uses: ./.github/actions/setup
+      - name: Setup mise
+        uses: jdx/mise-action@v5
+      - name: Bootstrap and build
+        shell: bash
+        run: |
+          git clone . "$RUNNER_TEMP/paper"
+          cd "$RUNNER_TEMP/paper"
+          git tag --no-sign v0.1.0
+          printf '%s\n' 'Research & Development' 'A paper.' 'A. Author' 'example' 'paper' 'article' '' '' | ./makenew.sh
+          test -z "$(git remote)$(git tag)"
+          test ! -e makenew.sh
+          test ! -e .github/workflows/bootstrap.yml
+          test ! -e .github/workflows/format.yml
+          test ! -e .github/workflows/semantic-release.yml
+          grep -Fx '# Research & Development' README.md
+          if git grep -E 'makenew|semantic-release|workflows/(format|bootstrap)\.yml' -- README.md .github/workflows/actions.lock; then
+            exit 1
+          fi
+          just lint build
+          test -s build/article.pdf
+          git diff --exit-code
+          git diff --cached --check

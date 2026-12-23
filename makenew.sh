@@ -18,7 +18,8 @@ check_env() {
   git remote get-url origin >/dev/null || fail 'Expected an origin remote.'
   git ls-files --error-unmatch makenew.sh README.md LICENSE.txt justfile \
     tex/makenew-latex-project.tex .releaserc.json .github/workflows/actions.lock \
-    .github/workflows/format.yml .github/workflows/semantic-release.yml >/dev/null
+    .github/workflows/bootstrap.yml .github/workflows/format.yml \
+    .github/workflows/semantic-release.yml >/dev/null
   markers=$(sed -En 's/^<!-- makenew:(start|end) -->[[:space:]]*$/\1/p' README.md)
   [[ $markers == $'start\nend' ]] || fail 'Expected one pair of makenew markers in README.md.'
   for file in README.md LICENSE.txt justfile; do
@@ -69,6 +70,7 @@ for answer in "$format" "$semantic"; do
   esac
 done
 
+remove_workflow bootstrap
 if [[ $format != [Yy]* ]]; then
   remove_workflow format
   replace README.md -e '/^The Format workflow /d'

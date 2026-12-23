@@ -6,6 +6,9 @@ workflows:
     '.github/workflows/_build.yml':
         - 'actions/checkout@v7'
         - 'actions/upload-artifact@v7'
+    '.github/workflows/bootstrap.yml':
+        - 'actions/checkout@v7'
+        - 'jdx/mise-action@v5'
     '.github/workflows/check.yml':
         - 'actions/checkout@v7'
     '.github/workflows/format.yml':
