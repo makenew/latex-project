@@ -1,21 +1,11 @@
 ---
 name: Setup
-description: Setup Node.js and install dependencies.
-
-inputs:
-  node_version:
-    description: The Node.js version.
-    required: false
-    default: '18'
-
+description: Install just and TeX Live.
 runs:
   using: composite
   steps:
-    - name: Setup Node.js
-      uses: actions/setup-node@v3
-      with:
-        cache: npm
-        node-version: ${{ inputs.node_version }}
     - name: Install dependencies
       shell: bash
-      run: npm ci
+      run: |
+        sudo apt-get update
+        sudo apt-get install --yes --no-install-recommends just latexmk texlive-luatex chktex
