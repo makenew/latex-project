@@ -4,22 +4,24 @@ on:
   workflow_call:
     outputs:
       artifact_name:
-        description: The artifact name.
+        description: The PDF artifact name.
         value: build-${{ github.sha }}
+permissions:
+  contents: read
 jobs:
   build:
-    name: Output
-    runs-on: ubuntu-latest
+    name: PDF
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: Setup
         uses: ./.github/actions/setup
       - name: Build
         run: just build
-      - name: Upload artifact
-        uses: actions/upload-artifact@v3
+      - name: Upload PDF
+        uses: actions/upload-artifact@v7
         with:
           name: build-${{ github.sha }}
           if-no-files-found: error
