@@ -52,7 +52,6 @@ makenew () {
   read -p '> Project title (My Project): ' mk_title
   read -p '> Short project description (Awesome paper.): ' mk_description
   read -p '> Author name (Linus Torvalds): ' mk_author
-  read -p '> Author email (linus@example.com): ' mk_email
   read -p '> GitHub user or organization name (my-user): ' mk_user
   read -p '> GitHub repository name (my-repo): ' mk_repo
   read -p '> Primary tex file name (my-project): ' mk_name
@@ -60,12 +59,9 @@ makenew () {
   sed_delete README.md '9,92d'
   sed_insert README.md '9i' 'TODO'
 
-  sed_delete bower.json '23d'
-
   find_replace "s/LaTeX Project Skeleton/${mk_title}/g"
   find_replace "s/Package skeleton for a LaTeX project\./${mk_description}/g"
   find_replace "s/Evan Sosenko/${mk_author}/g"
-  find_replace "s/razorx@evansosenko\.com/${mk_email}/g"
   find_replace "s|makenew/latex-project|${mk_user}/${mk_repo}|g"
   find_replace "s|makenew-latex-project|${mk_name}|g"
 

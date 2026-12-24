@@ -4,7 +4,7 @@ name: Check
 on:
   push:
     branches:
-      - '**'
+      - "**"
 
 jobs:
   lint:
@@ -14,12 +14,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v3
-      - name: Setup
-        uses: ./.github/actions/setup
       - name: Lint
         uses: xu-cheng/texlive-action/full@v1
         with:
-          run: make check
+          run: cd tex && chktex makenew-latex-project.tex
   build:
     name: Build
     uses: ./.github/workflows/_build.yml
