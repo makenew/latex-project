@@ -10,17 +10,30 @@ workflows:
     '.github/workflows/check.yml':
         - 'actions/checkout@v7'
         - 'xu-cheng/latex-action@v4'
+    '.github/workflows/publish.yml':
+        - 'actions/download-artifact@v8'
+        - 'softprops/action-gh-release@v3'
 dependencies:
     'actions/checkout@v7':
         ref: 'v7'
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
+    'actions/download-artifact@v8':
+        ref: 'v8'
+        commit: 'sha1-9000827ccba6bdab643e8b6fd33ac0654aef8333'
+        owner_id: 44036562
+        repo_id: 192626254
     'actions/upload-artifact@v7':
         ref: 'v7'
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
+    'softprops/action-gh-release@v3':
+        ref: 'v3'
+        commit: 'sha1-b8fc24e13ab96efed5a0dd7ec0e96411a26065e3'
+        owner_id: 2242
+        repo_id: 204253808
     'xu-cheng/latex-action@v4':
         ref: 'v4'
         commit: 'sha1-6549dc21effb2730855a1281407ecfcececc6c1b'
