@@ -1,17 +1,13 @@
-ARG VARIANT="18"
+FROM mcr.microsoft.com/devcontainers/base:resolute
 
-FROM mcr.microsoft.com/vscode/devcontainers/javascript-node:${VARIANT}
+RUN apt-get update \
+  && apt-get install --yes --no-install-recommends just texlive-full \
+  && rm -rf /var/lib/apt/lists/*
 
-RUN apt-get -y update --no-install-recommends \
- && apt-get -y install --no-install-recommends \
-      texlive-full \
- && apt-get autoremove -y \
- && apt-get clean -y
-
-USER node
-WORKDIR /home/node
+USER vscode
+WORKDIR /home/vscode
 
 RUN mkdir -p .config/git \
- && echo ".vscode/*" >> .config/git/ignore \
- && echo "*.code-workspace" >> .config/git/ignore \
- && echo ".history/" >> .config/git/ignore
+  && echo ".vscode/*" >> .config/git/ignore \
+  && echo "*.code-workspace" >> .config/git/ignore \
+  && echo ".history/" >> .config/git/ignore

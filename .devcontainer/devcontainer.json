@@ -1,18 +1,20 @@
 {
+  "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
   "name": "LaTeX",
   "build": {
-    "dockerfile": "Dockerfile",
-    "args": {
-      "VARIANT": "18"
+    "dockerfile": "Dockerfile"
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "latex-workshop.latex.recipe.default": "latexmk (lualatex)"
+      },
+      "extensions": [
+        "ms-vsliveshare.vsliveshare",
+        "James-Yu.latex-workshop",
+        "EditorConfig.EditorConfig"
+      ]
     }
   },
-  "extensions": [
-    "ms-vsliveshare.vsliveshare",
-    "James-Yu.latex-workshop",
-    "EditorConfig.EditorConfig"
-  ],
-  "settings": {
-    "latex-workshop.latex.recipe.default": "latexmk (xelatex)"
-  },
-  "remoteUser": "node"
+  "remoteUser": "vscode"
 }
