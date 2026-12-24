@@ -6,6 +6,8 @@ Package skeleton for a LaTeX project.
 
 ## Description
 
+<!-- makenew:start -->
+
 Bootstrap a new LaTeX project in in five minutes or less.
 
 ### Features
@@ -90,6 +92,8 @@ The actual changes for this project are documented in the commit history
 and summarized under [Releases].
 
 [Releases]: https://github.com/makenew/latex-project/releases
+
+<!-- makenew:end -->
 
 ## Development
 
