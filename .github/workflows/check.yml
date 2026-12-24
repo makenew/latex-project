@@ -4,7 +4,13 @@ name: Check
 on:
   push:
     branches:
+      - main
+  pull_request:
+    branches:
       - "**"
+
+permissions:
+  contents: read
 
 jobs:
   lint:
@@ -13,11 +19,14 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
-      - name: Lint
-        uses: xu-cheng/texlive-action/full@v1
+        uses: actions/checkout@v7
+      - name: Lint with ChkTeX
+        uses: xu-cheng/latex-action@v4
         with:
-          run: cd tex && chktex makenew-latex-project.tex
+          root_file: tex/makenew-latex-project.tex
+          work_in_root_file_dir: true
+          compiler: chktex
+          args: --quiet
   build:
     name: Build
     uses: ./.github/workflows/_build.yml

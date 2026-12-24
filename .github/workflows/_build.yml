@@ -8,23 +8,29 @@ on:
         description: The artifact name.
         value: build-${{ github.sha }}
 
+permissions:
+  contents: read
+
+env:
+  PDF_DOCUMENT: makenew-latex-project
+
 jobs:
   build:
-    name: Output
+    name: PDF
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
-      - name: Build
-        uses: xu-cheng/latex-action@v2
+        uses: actions/checkout@v7
+      - name: Build PDF
+        uses: xu-cheng/latex-action@v4
         with:
-          root_file: tex/makenew-latex-project.tex
+          root_file: tex/${{ env.PDF_DOCUMENT }}.tex
           work_in_root_file_dir: true
           latexmk_use_lualatex: true
       - name: Upload artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v7
         with:
           name: build-${{ github.sha }}
           if-no-files-found: error
-          path: tex/*.pdf
+          path: tex/${{ env.PDF_DOCUMENT }}.pdf
