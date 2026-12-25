@@ -1,4 +1,13 @@
+# Build
 tex/*.pdf
+
+# Temporary development files
+tmp
+
+# dotenv environment variable files
+.env
+.env.*
+!.env.example
 
 ## Core latex/pdflatex auxiliary files:
 *.aux
@@ -335,11 +344,3 @@ auto/*
 # option is specified. Footnotes are the stored in a file with suffix Notes.bib.
 # Uncomment the next line to have this generated file ignored.
 #*Notes.bib
-
-# Temporary development files
-tmp
-
-# dotenv environment variable files
-.env
-.env.*
-!.env.example
