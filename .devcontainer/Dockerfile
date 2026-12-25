@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/devcontainers/base:resolute
+FROM mcr.microsoft.com/devcontainers/base:ubuntu
 
 RUN apt-get update \
   && apt-get install --yes --no-install-recommends just texlive-full \
